@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A simple media tool for content you own or are authorized to download.">
+<meta name="theme-color" content="#f5f7fb"><title>Media Downloader</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-icon">↓</span><span id="siteName">Media Downloader</span></a><a class="admin-link" href="/admin">Admin</a></header>
+<main class="page">
+<div class="ad-slot" id="ad-header" hidden>Advertisement</div>
+<section class="hero"><div class="eyebrow">SIMPLE · FAST · RESPONSIVE</div><h1>Download made <span>simple.</span></h1><p>Choose a platform, paste a link, and select your preferred format.</p></section>
+<section class="card" aria-labelledby="platformTitle">
+<div class="step-heading"><span class="step-number">1</span><h2 id="platformTitle">Choose platform</h2></div>
+<div class="platforms" role="group" aria-label="Choose platform">
+<button class="platform active" data-platform="facebook" type="button"><span class="platform-mark fb">f</span>Facebook</button>
+<button class="platform" data-platform="youtube" type="button"><span class="platform-mark yt">▶</span>YouTube</button>
+<button class="platform" data-platform="tiktok" type="button"><span class="platform-mark tt">♪</span>TikTok</button>
+</div>
+<form id="downloadForm">
+<div class="step-heading"><span class="step-number">2</span><h2>Paste video link</h2></div>
+<label class="sr-only" for="videoUrl">Video URL</label><div class="url-row"><input id="videoUrl" type="url" placeholder="Paste your Facebook link here…" autocomplete="url" required><button class="paste-button" id="pasteButton" type="button">Paste</button></div>
+<div class="step-heading format-heading"><span class="step-number">3</span><h2>Choose download type</h2></div>
+<div class="format-options">
+<label class="format-option selected"><input type="radio" name="kind" value="video" checked><span class="format-icon">▣</span><span><b>Video</b><small>MP4, if available</small></span></label>
+<label class="format-option"><input type="radio" name="kind" value="audio"><span class="format-icon">♫</span><span><b>Audio</b><small>Audio, if available</small></span></label>
+</div>
+<button class="primary-button" id="resolveButton" type="submit"><span>Find available quality</span><span aria-hidden="true">→</span></button>
+</form>
+<div class="loading-state" id="loadingState" hidden><span class="spinner"></span><b>Checking link…</b><small>Please wait a moment</small></div>
+<div class="message" id="message" role="status" aria-live="polite" hidden></div>
+<div class="quality-panel" id="qualityPanel" hidden><h3>Available quality</h3><div id="qualityOptions"></div><button class="primary-button" id="downloadButton" type="button" disabled>Download selected file ↓</button></div>
+<p class="fine-print">Only download content you own or have permission to save. Availability depends on official platform tools and terms.</p>
+</section>
+<div class="ad-slot" id="ad-inline" hidden>Advertisement</div>
+<section class="how"><h2>How it works</h2><div class="how-grid"><article><span>01</span><b>Select a platform</b><p>Choose Facebook, YouTube, or TikTok.</p></article><article><span>02</span><b>Paste your link</b><p>Enter the HTTPS link to your media.</p></article><article><span>03</span><b>Choose and download</b><p>Select an available format and quality.</p></article></div></section>
+<div class="ad-slot" id="ad-footer" hidden>Advertisement</div>
+<section class="legal"><b>Use responsibly</b><p>Do not use this service to infringe copyright, bypass technical protection, or download private content without permission. This site is not affiliated with Facebook, YouTube, or TikTok.</p></section>
+</main><footer>© <span id="year"></span> <span id="footerName">Media Downloader</span>. Use responsibly.</footer><script src="/app.js" defer></script>
+</body></html>
