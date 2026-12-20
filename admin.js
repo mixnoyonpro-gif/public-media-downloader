@@ -1,7 +1,7 @@
 const token=()=>document.querySelector("#token").value;
 const status=document.querySelector("#status"),slots=document.querySelector("#slots");
 async function request(method,body){
- const response=await fetch("/api/admin/ads",{method,headers:{"Content-Type":"application/json","x-admin-token":token()},body:body?JSON.stringify(body):undefined});
+ const response=await fetch("api/admin/ads",{method,headers:{"Content-Type":"application/json","x-admin-token":token()},body:body?JSON.stringify(body):undefined});
  const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");return data;
 }
 function render(data){

@@ -19,7 +19,7 @@ $("#downloadForm").addEventListener("submit",async event=>{
  const url=$("#videoUrl").value.trim(),kind=document.querySelector('input[name="kind"]:checked').value;
  $("#loadingState").hidden=false;$("#resolveButton").disabled=true;
  try{
-  const response=await fetch("/api/resolve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({platform:selectedPlatform,url,kind})});
+  const response=await fetch("api/resolve",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({platform:selectedPlatform,url,kind})});
   const data=await response.json();
   if(!response.ok)throw new Error(data.error||data.message||"Unable to process this link.");
   availableOptions=data.options||[];showOptions(availableOptions);
@@ -39,7 +39,7 @@ $("#downloadButton").addEventListener("click",()=>{
  const selected=document.querySelector('input[name="quality"]:checked');if(!selected)return;
  const option=availableOptions[Number(selected.value)];if(option?.url)window.location.assign(option.url);
 });
-fetch("/api/config").then(r=>r.json()).then(config=>{
+fetch("api/config").then(r=>r.json()).then(config=>{
  $("#siteName").textContent=config.siteName;$("#footerName").textContent=config.siteName;
  for(const [slot,settings] of Object.entries(config.ads||{})){const el=document.querySelector(`#ad-${slot}`);if(el&&settings.enabled)el.hidden=false;}
 }).catch(()=>{});
